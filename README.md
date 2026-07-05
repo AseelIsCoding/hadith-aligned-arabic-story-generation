@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📖 Hadith-Aligned Arabic Story Generation for Children
+#  Hadith-Aligned Arabic Story Generation for Children
 ### *Using Fine-Tuned Large Language Models*
 
 <p>
@@ -28,51 +28,22 @@ Department of Computer Science and Artificial Intelligence, University of Jeddah
 
 <br/>
 
-## 🕌 Abstract
+##  Abstract
 
 Arabic story generation for children remains underexplored, and storytelling explicitly grounded in Islamic moral teaching has received even less attention. This work fine-tunes three instruction-tuned, Arabic-capable LLMs — **ALLaM-7B**, **Qwen2.5-7B**, and **Llama-3-8B** — with **QLoRA** on a structured Modern Standard Arabic children's story corpus, then pairs each generated story with an authentic Hadith drawn from a corpus of **34,433 authenticated narrations**, using a pipeline built on structured query construction, BGE-M3 dense retrieval, cross-encoder re-ranking, and Arabic-aware deduplication. Two domain experts evaluated both the generated stories and the retrieved Hadith. **ALLaM-7B achieved the highest story quality (3.60/5)**, and its outputs — along with Llama-3-8B's — achieved **perfect Hit@3 and MRR (1.000)** on Hadith retrieval. The results show that Arabic-centric model design improves fluency and coherence, and that clearer generated morals directly drive stronger Hadith retrieval.
 
 <br/>
 
-## 🏗️ System Architecture
+## System Architecture
 
 ### Stage 1 — QLoRA Fine-Tuning
 
-Each base model is adapted identically: frozen 4-bit quantized weights are paired with lightweight trainable LoRA adapters injected into the attention projections, so only a small fraction of parameters is updated while the model retains its pretrained capacity.
-
-<div align="center">
-<img src="assets/qlora_finetuning_workflow.png" alt="QLoRA Supervised Fine-Tuning Workflow" width="720"/>
-<br/>
-<sub><b>Figure 1.</b> QLoRA fine-tuning workflow shared identically across all three compared models.</sub>
-</div>
-
-<br/>
 
 ### Stage 2 — Full Pipeline
 
-```mermaid
-flowchart TD
-    A["📝 Instruction Attributes<br/>(age, topic, moral, setting, tone)"] --> B["🤖 Fine-Tuned LLM<br/>ALLaM-7B / Qwen2.5-7B / Llama-3-8B"]
-    B --> C["📚 Generated Story + Extracted Moral"]
-    C --> D["🔎 BGE-M3 Dense Retrieval<br/>(top-50 of 34,433 Hadith)"]
-    D --> E["⚖️ Cross-Encoder Re-Ranking"]
-    E --> F["🧹 Arabic-Aware Deduplication"]
-    F --> G["✅ Top-10 Aligned Hadith"]
-    C --> H["🎨 Comic-Style Illustration"]
-    C --> I["🔊 Arabic TTS Narration"]
-    G --> J["📖 Final Multimodal Story Package"]
-    H --> J
-    I --> J
 
-    style A fill:#1a2634,stroke:#b8860b,color:#fff
-    style J fill:#b8860b,stroke:#1a2634,color:#1a2634
-    style B fill:#2c3e50,stroke:#b8860b,color:#fff
-    style G fill:#2c3e50,stroke:#b8860b,color:#fff
-```
 
-<br/>
-
-## 🏆 Key Findings
+## Key Findings
 
 > **Story quality and retrieval quality are coupled.** The model that writes the clearest, most focused stories also produces the sharpest moral signal for retrieval — improving one half of the system improves the other.
 
@@ -84,9 +55,9 @@ flowchart TD
 
 | Model | Overall |
 |---|:---:|
-| 🥇 **ALLaM-7B** | **3.60** |
-| 🥈 Llama-3-8B | 3.23 |
-| 🥉 Qwen2.5-7B | 3.03 |
+|  **ALLaM-7B** | **3.60** |
+|  Llama-3-8B | 3.23 |
+|  Qwen2.5-7B | 3.03 |
 
 ALLaM-7B led on fluency (4.00) and coherence (3.67), consistent with its Arabic-centric pretraining. All models were strong on instruction-following (3.67–4.00); *variety* was the weakest criterion across the board (2.33–3.17).
 
@@ -172,7 +143,7 @@ ALLaM-7B and Llama-3-8B stories retrieved a relevant Hadith in the top-3 **every
 </details>
 
 <details>
-<summary><b>📊 Datasets — click to expand</b></summary>
+<summary><b> Datasets — click to expand</b></summary>
 <br/>
 
 | File | Description |
@@ -196,7 +167,7 @@ ALLaM-7B and Llama-3-8B stories retrieved a relevant Hadith in the top-3 **every
 
 <br/>
 
-## 🧠 Fine-Tuning Configuration
+##  Fine-Tuning Configuration
 
 All three adapters share identical QLoRA hyperparameters to isolate the effect of the base model:
 
@@ -223,11 +194,11 @@ All three adapters share identical QLoRA hyperparameters to isolate the effect o
 
 <br/>
 
-## 🚀 Getting Started
+##  Getting Started
 
 ```bash
 # Clone the repository
-git clone https://github.com/hdla22/Hadith-Aligned-Arabic-Stories.git
+git clone https://github.com/AseelIsCoding/hadith-aligned-arabic-story-generation.git
 cd Hadith-Aligned-Arabic-Stories
 
 # Install dependencies
@@ -250,7 +221,7 @@ jupyter notebook retriever_per_model.ipynb
 
 <br/>
 
-## ⚠️ Limitations
+##  Limitations
 
 - Evaluation was conducted on a limited number of stories — results are an initial comparison, not a broad generalization.
 - Evaluated examples covered only a small set of Islamic values.
@@ -258,7 +229,7 @@ jupyter notebook retriever_per_model.ipynb
 
 <br/>
 
-## 👥 Team
+##  Team
 
 <div align="center">
 
@@ -276,7 +247,7 @@ jupyter notebook retriever_per_model.ipynb
 
 <br/>
 
-## 📜 Citation
+##  Citation
 
 ```bibtex
 @misc{alshutayri2026islamic,
@@ -290,6 +261,6 @@ jupyter notebook retriever_per_model.ipynb
 
 <div align="center">
 
-Made with 🤍 for Arabic NLP and Islamic education research
+
 
 </div>
