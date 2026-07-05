@@ -84,7 +84,7 @@ ALLaM-7B and Llama-3-8B stories retrieved a relevant Hadith in the top-3 **every
 
 <br/>
 
-## 📊 Data at a Glance
+##  Data at a Glance
 
 <div align="center">
 
@@ -103,18 +103,18 @@ ALLaM-7B and Llama-3-8B stories retrieved a relevant Hadith in the top-3 **every
 
 <br/>
 
-## 🧩 Pipeline Stages
+##  Pipeline Stages
 
 | Stage | Description |
 |:---:|---|
-| **1️⃣ Story Generation** | Three Arabic LLMs fine-tuned via QLoRA produce instruction-aligned, age-appropriate stories that conclude with an explicit moral. |
-| **2️⃣ Hadith Retrieval** | A three-stage pipeline (BGE-M3 dense retrieval → cross-encoder re-ranking → Arabic-aware deduplication) retrieves the most contextually appropriate Hadith for each story's moral. |
-| **3️⃣ Human Evaluation** | Two domain experts (Islamic studies and Arabic linguistics) rate stories on five criteria and grade the relevance of the top-3 retrieved Hadiths. |
-| **4️⃣ Multimodal Output** | Comic-style illustrations, Arabic TTS narration, and matched ambient audio are generated for each story. |
+| **1️ Story Generation** | Three Arabic LLMs fine-tuned via QLoRA produce instruction-aligned, age-appropriate stories that conclude with an explicit moral. |
+| **2️ Hadith Retrieval** | A three-stage pipeline (BGE-M3 dense retrieval → cross-encoder re-ranking → Arabic-aware deduplication) retrieves the most contextually appropriate Hadith for each story's moral. |
+| **3️ Human Evaluation** | Two domain experts (Islamic studies and Arabic linguistics) rate stories on five criteria and grade the relevance of the top-3 retrieved Hadiths. |
+| **4️ Multimodal Output** | Comic-style illustrations, Arabic TTS narration, and matched ambient audio are generated for each story. |
 
 <br/>
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```
 .
@@ -132,7 +132,7 @@ ALLaM-7B and Llama-3-8B stories retrieved a relevant Hadith in the top-3 **every
 ```
 
 <details>
-<summary><b>📓 Notebooks — click to expand</b></summary>
+<summary><b> Notebooks — click to expand</b></summary>
 <br/>
 
 | File | Description |
@@ -154,7 +154,7 @@ ALLaM-7B and Llama-3-8B stories retrieved a relevant Hadith in the top-3 **every
 </details>
 
 <details>
-<summary><b>📄 Generated Outputs — click to expand</b></summary>
+<summary><b> Generated Outputs — click to expand</b></summary>
 <br/>
 
 | File | Description |
@@ -188,9 +188,9 @@ All three adapters share identical QLoRA hyperparameters to isolate the effect o
 
 **Base models (HuggingFace):**
 
-- 🟢 [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) — 7.0B params
-- 🔵 [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) — 7.6B params
-- 🟣 [`meta-llama/Meta-Llama-3-8B-Instruct`](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) — 8.0B params
+-  [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) — 7.0B params
+-  [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) — 7.6B params
+-  [`meta-llama/Meta-Llama-3-8B-Instruct`](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) — 8.0B params
 
 <br/>
 
